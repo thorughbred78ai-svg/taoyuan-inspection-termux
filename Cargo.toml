@@ -1,0 +1,19 @@
+[package]
+name = "taoyuan-inspection"
+version = "1.0.0"
+edition = "2021"
+description = "桃園市工程主辦機關工程督導紀錄 - Termux 本機伺服器版（零外部相依套件）"
+publish = false
+
+# 刻意不使用任何第三方 crate：
+#  - 可在 Termux 離線環境編譯（供應鏈風險最小、無需下載相依套件）
+#  - 編譯速度快、執行檔小
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
