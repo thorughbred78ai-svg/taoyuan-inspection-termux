@@ -116,3 +116,4 @@ chmod +x start.sh
 
 - 創作者：HHHuang
 - 授權：MIT License（見 [LICENSE](LICENSE)）。內嵌前端函式庫（jsPDF、html2canvas 等）依其各自授權條款。
+- 頁首機關標誌已移除；MIT 授權不及於任何機關標誌、商標或名稱，其權利歸各權利人所有。
