@@ -80,6 +80,10 @@ chmod +x start.sh
 
 ---
 
+## Telegram 查詢與推播範例
+
+[`telegram/`](telegram/) 提供標準函式庫 Python Bot 範例：`/status`、`/subscribe` 指令查詢與訂閱推播（去重）。token 只走 `TELEGRAM_BOT_TOKEN` 環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ## 三、疑難排解
 
 | 現象 | 處理 |
@@ -198,6 +202,10 @@ You can "Add to Home screen" to use the page like an app.
 - **Known limitation**: other apps on the same phone could in principle still connect to `127.0.0.1` and obtain the token embedded in the page (loopback cannot be fully isolated). If this concerns you, use it only on a trusted device and "Exit" when done.
 
 ---
+
+### Telegram query & push example
+
+[`telegram/`](telegram/) contains a standard-library Python bot example: `/status`, `/subscribe` queries plus deduplicated subscription pushes. Token via `TELEGRAM_BOT_TOKEN` environment only, chat-ID allow-list; see [telegram/README.md](telegram/README.md).
 
 ### 3. Troubleshooting
 
