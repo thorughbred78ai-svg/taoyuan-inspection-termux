@@ -239,3 +239,10 @@ You can "Add to Home screen" to use the page like an app.
 - Creator: HHHuang
 - License: MIT License (see [LICENSE](LICENSE)). Embedded frontend libraries (jsPDF, html2canvas, etc.) are under their respective licenses.
 - The agency emblem in the page header has been removed; the MIT License does not extend to any agency emblem, trademark, or name, whose rights belong to their respective owners.
+
+<!-- related-projects -->
+## 相關專案 / Related projects
+
+- 台灣水資源開放系列入口 / Taiwan Water Open Series portal: https://github.com/thorughbred78ai-svg/taiwan-water-open-series
+- 全部公開專案 / All public projects: https://github.com/thorughbred78ai-svg?tab=repositories
+- 創作者 / Creator: HHHuang（MIT License）
