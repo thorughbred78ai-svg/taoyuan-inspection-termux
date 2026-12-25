@@ -1,11 +1,18 @@
 # 桃園市工程主辦機關工程督導紀錄 — Termux（Rust）版
 
+**Taoyuan City Responsible-Agency Engineering Supervision Record — Termux (Rust) Edition**
+
+[繁體中文](#繁體中文) | [English](#english)
+
+## 繁體中文
+
 在手機的 Termux 內以 Rust 編譯成單一執行檔，啟動後於本機 `127.0.0.1` 提供網頁 App，
 用手機瀏覽器（Chrome）開啟即可使用；功能與 Android 版相同（填寫、簽名、拍照加註時間座標、
 PDF／CSV 匯出、儲存／匯入、清空／退出）。
 
 - **零外部相依套件**（只用 Rust 標準函式庫）→ 可離線編譯、供應鏈風險最低
 - 執行檔約 1.1 MB；前端（含 jsPDF / html2canvas）全部內嵌，**執行時不連外網**
+- **繁體中文／English 介面切換**（右上角按鈕，偏好存 localStorage；只翻譯介面文字，不改變已儲存資料與欄位值，PDF/CSV 標籤跟隨介面語言）
 
 ---
 
@@ -117,3 +124,118 @@ chmod +x start.sh
 - 創作者：HHHuang
 - 授權：MIT License（見 [LICENSE](LICENSE)）。內嵌前端函式庫（jsPDF、html2canvas 等）依其各自授權條款。
 - 頁首機關標誌已移除；MIT 授權不及於任何機關標誌、商標或名稱，其權利歸各權利人所有。
+
+---
+
+## English
+
+**Taoyuan City Responsible-Agency Engineering Supervision Record — Termux (Rust) Edition**
+
+Compile a single executable with Rust inside Termux on your phone; once started, it serves a web app on the local `127.0.0.1`, which you open in the phone browser (Chrome). Features are the same as the Android edition (fill in the form, sign, take photos stamped with time and coordinates, export PDF/CSV, save/import, clear/exit).
+
+- **Zero external dependencies** (Rust standard library only) → builds offline, minimal supply-chain risk
+- Executable is about 1.1 MB; the frontend (including jsPDF / html2canvas) is fully embedded, and **no external network access is used at runtime**
+- **Traditional Chinese / English interface switching** (buttons at the top right; preference stored in localStorage). Only interface text is translated: saved data and field values are unchanged, while PDF/CSV labels follow the interface language
+
+---
+
+### 1. Installation and Running (one-time parts)
+
+1. Install **Termux** (F-Droid or GitHub Releases recommended; the Google Play edition is no longer updated).
+   To use the "share" feature, also install the **Termux:API** app (must come from the same source as Termux).
+2. Open Termux and run, in order:
+
+```sh
+pkg update && pkg upgrade
+pkg install rust termux-api unzip      # termux-api is optional (for sharing / auto-opening the browser)
+termux-setup-storage                    # grant access to the "Downloads" folder (tap Allow when prompted)
+```
+
+3. Put this project's zip in the phone's "Downloads" folder, then extract and start it in Termux:
+
+```sh
+cd ~
+unzip ~/storage/downloads/taoyuan-inspection-termux.zip
+cd taoyuan-inspection
+chmod +x start.sh
+./start.sh
+```
+
+The first run builds automatically (about 1–3 minutes); later runs start directly. When the URL appears (default `http://127.0.0.1:8787/`), the browser opens automatically if termux-api is installed; otherwise enter the URL manually in Chrome.
+You can "Add to Home screen" to use the page like an app.
+
+> For each later use, just: open Termux → `cd ~/taoyuan-inspection && ./start.sh`
+> To finish: tap "Exit" in the app, or press `Ctrl+C` in Termux.
+
+#### Startup Options
+
+| Option | Description |
+|---|---|
+| `--port <N>` | Specify the port (default 8787; if occupied, the next 10 ports are tried automatically) |
+| `--no-open` | Do not call `termux-open-url` to open the browser automatically |
+| `--no-csp` | Disable Content-Security-Policy (only for debugging if the page misbehaves) |
+
+---
+
+### 2. Where Data Is Stored
+
+| Content | Location |
+|---|---|
+| Exported PDF / CSV / JSON | `~/storage/downloads/` (the phone's "Downloads" folder); if not authorized, `~/inspection_exports/` |
+| Autosave (basic information imported on next open) | `~/.taoyuan_inspection/autosave.json` (mode 0600) |
+
+- On opening the app, only **basic information** is imported automatically; the supervision date/time is always the current time.
+- "Clear" empties all fields on screen, and old data will **not** be brought back automatically.
+- If an export filename already exists, `_1`, `_2`, … are appended automatically; existing files are never overwritten.
+- If termux-api is installed, "Export / Share" opens the Android share sheet after saving; otherwise the file is still saved to the folder above.
+
+#### Personal Data and Security Notes (follow your agency's rules)
+
+- The autosave contains signature images and photos (Base64) and is stored only in Termux's private directory; **delete it when not needed**:
+  `rm -rf ~/.taoyuan_inspection`
+- Files exported to the "Downloads" folder **can be read by other apps with storage permission**. Delete them yourself after transfer; do not leave official confidential / personal-data files in shared folders.
+- The service binds only to `127.0.0.1` (not exposed to Wi-Fi / mobile networks), checks Host/Origin, uses a random token per startup, whitelists filenames (pdf/csv/json only), and prevents path traversal.
+- **Known limitation**: other apps on the same phone could in principle still connect to `127.0.0.1` and obtain the token embedded in the page (loopback cannot be fully isolated). If this concerns you, use it only on a trusted device and "Exit" when done.
+
+---
+
+### 3. Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Blank page or buttons do nothing | Restart with `./start.sh --no-csp`; and report it to the developer |
+| Cannot take photos | Chrome Settings → Site settings → Camera: allow `127.0.0.1`; also confirm Android grants Chrome camera permission |
+| Photos have no coordinates | Turn on phone location; allow `127.0.0.1` to use location in Chrome site settings; grant Chrome location permission in Android settings |
+| No share sheet on export | Install `pkg install termux-api` and the **Termux:API** app; otherwise pick up the file from the "Downloads" folder yourself |
+| Export file not found | Confirm `termux-setup-storage` was run; the file path is shown in the on-screen message and the Termux window |
+| Service interrupted after switching apps | Start with `./start.sh` (it acquires a wake-lock); and set Termux battery usage to "Unrestricted" in Android settings |
+| `Address already in use` | Another instance is already running; use `--port 8800` to change the port |
+| Build failure | Run `pkg upgrade` first; if it still fails, include the full error message |
+
+---
+
+### 4. Differences from the Android APK Edition
+
+| Item | APK Edition | Termux Edition |
+|---|---|---|
+| How it runs | Standalone app | Started in Termux + opened in Chrome |
+| File storage | Native MediaStore writes to "Downloads" | Rust server writes to "Downloads" |
+| Sharing | Native share sheet | `termux-share` (requires termux-api) |
+| Auto-import basic information on open | ✅ | ✅ (same frontend code) |
+| Build it yourself | Requires Android Studio | `./start.sh` on the phone is enough |
+
+---
+
+### 5. Development and Verification Status
+
+- Passed on Linux x86_64 (Rust 1.75): 6 unit tests, integration tests (Host/Origin/Token checks, path traversal, extension whitelist, 15 MB large file, `/api/exit` stops the service), and 25 end-to-end tests with headless Chrome (no CSP errors on load, photo + GPS watermark, signature + date, PDF/CSV exports written to disk with correct Chinese in the PDF, CSV containing photos, only basic information imported on open, clear/exit dialog text, no native "file://" dialog).
+- **Not yet tested on a physical Termux (ARM) device.** The program uses only the Rust standard library and generic Unix APIs and is expected to build directly; if you hit problems on your device, please provide the full output from the Termux window.
+- The frontend is the same `assets/index.html` as the Android edition; see `assets/bridge_shim.js` for the bridge layer and `src/main.rs` for the server.
+
+---
+
+### Creator and License
+
+- Creator: HHHuang
+- License: MIT License (see [LICENSE](LICENSE)). Embedded frontend libraries (jsPDF, html2canvas, etc.) are under their respective licenses.
+- The agency emblem in the page header has been removed; the MIT License does not extend to any agency emblem, trademark, or name, whose rights belong to their respective owners.

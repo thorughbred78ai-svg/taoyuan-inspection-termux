@@ -78,6 +78,9 @@
   #printArea .lbl{background:#eef3f7;font-weight:600;white-space:nowrap;width:110px;}
   #printArea .cat{font-weight:600;}
   #printArea .sigimg{height:40px;}
+  .lang-toggle{margin-left:auto;display:flex;gap:4px;flex-shrink:0;}
+  .lang-toggle button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;}
+  .lang-toggle button.active{background:#fff;color:var(--brand-dark);font-weight:700;}
 </style>
 </head>
 <body>
@@ -487,6 +490,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       <p>線上填寫・簽名・拍照存證・匯出 PDF / CSV</p>
       <div class="creator-tag">創作者：HHHuang</div>
     </div>
+    <div class="lang-toggle"><button type="button" data-lang="zh" onclick="setLang('zh')">繁體中文</button><button type="button" data-lang="en" onclick="setLang('en')">English</button></div>
   </div>
 </header>
 
@@ -595,6 +599,266 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 
 <!-- Hidden print layout replicating original 附表1 -->
 <div id="printArea"></div>
+
+<script>
+/* ---------------- i18n：繁體中文 / English（字典式） ----------------
+   - 只翻譯介面文字（text node / placeholder / title / aria-label / option 文字），
+     不修改任何欄位 value、option value 或已儲存資料（coreItems 標題等原值不變）。
+   - 使用者輸入內容（textarea 內容、input value）不翻譯。
+   - 偏好存 localStorage；MutationObserver 處理動態新增節點（toast / modal / 列印區等）。 */
+(function(){
+  var DICT = {
+    '桃園市工程主辦機關工程督導紀錄':'Taoyuan City Responsible-Agency Engineering Supervision Record',
+    '線上填寫・簽名・拍照存證・匯出 PDF / CSV':'Fill in online · Sign · Photo evidence · Export PDF / CSV',
+    '創作者：HHHuang':'Creator: HHHuang',
+    '基本資料':'Basic Information',
+    '工程督導紀錄（第　次）':'Engineering Supervision Record (No. __)',
+    '例如：3':'e.g. 3',
+    '工程名稱':'Project Name',
+    '主辦機關（科課室）':'Responsible Agency (Division/Section)',
+    '監造單位':'Supervision Unit',
+    '承攬廠商':'Contractor',
+    '相關廠商':'Related Contractors',
+    '督導人員':'Supervision Personnel',
+    '督導日期時間':'Supervision Date & Time',
+    '督導日期':'Supervision Date',
+    '工程執行進度－預定進度（%）':'Project Progress – Planned Progress (%)',
+    '工程執行進度－實際進度（%）':'Project Progress – Actual Progress (%)',
+    '工程執行進度':'Project Progress',
+    '預定進度(%)':'Planned Progress (%)',
+    '實際進度(%)':'Actual Progress (%)',
+    '實際進度':'Actual Progress',
+    '施工項目及工程進度之概述':'Overview of Construction Items and Project Progress',
+    '＋ 新增概述項目':'+ Add Overview Item',
+    '督導重點項目':'Key Supervision Items',
+    '可新增自訂項目':'Custom items can be added',
+    '可新增項目':'Items can be added',
+    '＋ 新增自訂督導項目':'+ Add Custom Supervision Item',
+    '對承商指示事項':'Instructions to the Contractor',
+    '對監造單位指示事項':'Instructions to the Supervision Unit',
+    '＋ 新增指示事項':'+ Add Instruction',
+    '缺失改善期限':'Deficiency Correction Deadline',
+    '＋ 新增缺失項目與改善期限':'+ Add Deficiency Item & Correction Deadline',
+    '承商簽認':'Contractor Acknowledgment',
+    '監造簽認':'Supervision Unit Acknowledgment',
+    '簽認人姓名':'Signatory Name',
+    '請填寫簽名人姓名':"Please enter the signatory's name",
+    '清除簽名':'Clear Signature',
+    '尚未簽認':'Not yet signed',
+    '主辦機關核章（核章層級由機關首長決定）':'Responsible Agency Approval Seals (approval level determined by the agency head)',
+    '主辦機關核章':'Responsible Agency Approval Seals',
+    '缺失項目照片存證':'Photo Evidence of Deficiency Items',
+    '📷 拍照存證（每次拍攝一張，可重複拍攝）':'📷 Take Photo Evidence (one photo at a time; repeat as needed)',
+    '每張照片將自動標註拍照時間與 GPS 座標（需允許定位權限），並可個別填寫缺失內容說明。':'Each photo is automatically stamped with the capture time and GPS coordinates (location permission required), and a deficiency description can be entered for each photo.',
+    '備註：1. 本表由工程主辦機關科（課）室主管或承辦人員至工地現場督導使用。':'Note: 1. This form is used by the division/section chief or case officer of the responsible agency for on-site supervision.',
+    '備註：1.本表由工程主辦機關科（課）室主管或承辦人員至工地現場督導使用。':'Note: 1. This form is used by the division/section chief or case officer of the responsible agency for on-site supervision.',
+    '2. 本表一式三份由主辦機關（或主辦工程單位）、監造單位及承攬廠商收執。':'2. This form is issued in triplicate for the responsible agency (or responsible engineering unit), the supervision unit, and the contractor.',
+    '2.本表一式三份由主辦機關（或主辦工程單位）、監造單位及承攬廠商收執。':'2. This form is issued in triplicate for the responsible agency (or responsible engineering unit), the supervision unit, and the contractor.',
+    '📂 匯入資料':'📂 Import Data',
+    '💾 儲存至手機':'💾 Save to Phone',
+    '🧹 清空':'🧹 Clear',
+    '🚪 退出':'🚪 Exit',
+    '⬇ 匯出／分享 CSV':'⬇ Export / Share CSV',
+    '⬇ 匯出／分享 PDF':'⬇ Export / Share PDF',
+    '取消':'Cancel',
+    '確定':'OK',
+    '刪除':'Delete',
+    '一、承商及監造單位到場人員（如出勤簽到記錄等）':'1. Contractor and supervision-unit personnel present (e.g., attendance/sign-in records)',
+    '二、承商及監造單位品質文件記錄管理（如材料試驗、自主檢查、監造報表、施工日誌、缺失改善等）':'2. Quality-document record management by the contractor and supervision unit (e.g., material tests, self-inspections, supervision reports, construction logs, deficiency corrections)',
+    '三、安衛環境管理（如告示牌、圍籬、警示燈帶、鷹架、開口警示、衛生設備、道路清潔等）':'3. Safety, health and environmental management (e.g., notice boards, fencing, warning lights/tapes, scaffolding, opening warnings, sanitary facilities, road cleaning)',
+    '四、結構設備施工品質（如混凝土鋼筋模版品質及完成面平整度及美觀性等）':'4. Structural and equipment construction quality (e.g., concrete, rebar and formwork quality, finished-surface flatness and appearance)',
+    '五、其他（如居民反映、鄰房處理、變更設計需求等）':"5. Other (e.g., residents' feedback, neighboring-property issues, design-change needs)",
+    '描述施工項目及工程進度...':'Describe the construction items and project progress...',
+    '填寫督導情形...':'Enter the supervision findings...',
+    '自訂督導項目標題':'Custom Supervision Item Title',
+    '例如：六、其他特殊事項':'e.g. 6. Other special matters',
+    '＋ 新增督導情形項目':'+ Add Supervision Finding',
+    '承辦人員':'Case Officer',
+    '科（課）室主管':'Division/Section Chief',
+    '機關首長':'Agency Head',
+    '缺失項目內容說明':'Deficiency Description',
+    '缺失內容說明':'Deficiency Description',
+    '說明本張照片之缺失內容...':'Describe the deficiency shown in this photo...',
+    '指示事項...':'Instruction...',
+    '描述缺失內容...':'Describe the deficiency...',
+    '改善期限（限定提報日期）':'Correction Deadline (required submission date)',
+    '改善期限':' Correction Deadline',
+    '座標：':'Coordinates: ',
+    '座標：定位失敗':'Coordinates: location unavailable',
+    '無':'None',
+    '（無）':'(None)',
+    '（未填寫）':'(Not entered)',
+    '（未填姓名）':'(Name not entered)',
+    '（未簽認）':'(Not signed)',
+    '承商簽認及日期':'Contractor Signature & Date',
+    '監造簽認及日期':'Supervision Unit Signature & Date',
+    '拍攝時間':'Capture Time',
+    'GPS 座標':'GPS Coordinates',
+    '照片':'Photo',
+    '資料已儲存至手機「下載」資料夾':'Data saved to the phone\'s "Downloads" folder',
+    '資料已下載儲存至手機，請至「下載」資料夾查看':'Data downloaded and saved to the phone; please check the "Downloads" folder',
+    '資料已匯入':'Data imported',
+    '匯入失敗，檔案格式錯誤':'Import failed: invalid file format',
+    '確定要清空資料嗎?':'Are you sure you want to clear all data?',
+    '確定要清空資料嗎？':'Are you sure you want to clear all data?',
+    '已清空資料':'Data cleared',
+    '確定要退出嗎?':'Are you sure you want to exit?',
+    '確定要退出嗎？':'Are you sure you want to exit?',
+    '請直接關閉瀏覽器分頁或APP以結束使用':'Please close the browser tab or app to finish',
+    '已儲存至「下載」資料夾並開啟分享':'Saved to the "Downloads" folder and sharing opened',
+    '已開啟分享選單':'Share sheet opened',
+    '檔案已下載':'File downloaded',
+    'PDF 產生元件載入失敗，請重新整理頁面後再試一次。':'Failed to load the PDF generation component. Please refresh the page and try again.',
+    '產生PDF中，請稍候...':'Generating PDF, please wait...',
+    '版面擷取失敗（畫面尺寸為 0）':'Layout capture failed (canvas size is 0)',
+    '已自動匯入基本資料':'Basic information imported automatically',
+    '回應格式錯誤':'Invalid response format',
+    '未知錯誤':'Unknown error',
+    '已退出。':'Exited.',
+    '本機服務已停止，可關閉此分頁。':'The local service has stopped; you may close this tab.',
+    '工程督導紀錄第幾次':'Supervision Record Number',
+    '—— 施工項目及工程進度之概述 ——':'—— Overview of Construction Items and Project Progress ——',
+    '概述項目':'Overview Item ',
+    '—— 督導重點項目 ——':'—— Key Supervision Items ——',
+    '—— 對承商指示事項 ——':'—— Instructions to the Contractor ——',
+    '承商指示事項':'Contractor Instruction ',
+    '承商缺失項目':'Contractor Deficiency Item ',
+    '承商簽認人姓名':'Contractor Signatory Name',
+    '承商簽認時間':'Contractor Signature Time',
+    '—— 對監造單位指示事項 ——':'—— Instructions to the Supervision Unit ——',
+    '監造指示事項':'Supervision Instruction ',
+    '監造缺失項目':'Supervision Deficiency Item ',
+    '監造簽認人姓名':'Supervision Signatory Name',
+    '監造簽認時間':'Supervision Signature Time',
+    '—— 缺失項目照片 ——':'—— Deficiency Photos ——',
+    '簽認時間':' Signature Time',
+    '時間':'Time',
+    '座標':'Coordinates',
+    '內容說明':'Description',
+    '影像(Base64 JPEG)':'Image (Base64 JPEG)'
+  };
+  var PATTERNS = [
+    [/^項目 (\d+)$/, 'Item $1'],
+    [/^督導情形 (\d+)$/, 'Supervision Findings $1'],
+    [/^督導情形(\d+)：/, 'Supervision findings $1: '],
+    [/^督導情形：/, 'Supervision findings: '],
+    [/^指示事項 (\d+)$/, 'Instruction $1'],
+    [/^指示事項：/, 'Instructions: '],
+    [/^缺失項目 (\d+)$/, 'Deficiency Item $1'],
+    [/^缺失項目照片 #(\d+)$/, 'Deficiency Photo #$1'],
+    [/^缺失照片 #(\d+)　([\s\S]*?)　座標：([\s\S]*)$/, 'Deficiency Photo #$1  $2  Coordinates: $3'],
+    [/^缺失(\d+)：/, 'Deficiency $1: '],
+    [/（限定 ([\s\S]*?) 提報）/g, '(submit by $1)'],
+    [/^缺失改善期限：/, 'Deficiency correction deadlines: '],
+    [/^預定進度：/, 'Planned progress: '],
+    [/^簽認時間：/, 'Signed at: '],
+    [/^請填寫(.+)姓名$/, function(m, role){ return 'Please enter the name of the ' + (DICT[role] || role); }],
+    [/^桃園市工程主辦機關工程督導紀錄（第 ([\s\S]*?) 次）$/, 'Taoyuan City Responsible-Agency Engineering Supervision Record (No. $1)'],
+    [/^儲存失敗：/, 'Save failed: '],
+    [/^已儲存：/, 'Saved to: '],
+    [/^CSV 匯出失敗：/, 'CSV export failed: '],
+    [/^PDF 匯出失敗：/, 'PDF export failed: ']
+  ];
+  var lang = 'zh';
+  try { if (localStorage.getItem('taoyuan-inspection-lang') === 'en') lang = 'en'; } catch(e){}
+  var origText = new WeakMap();
+  var origAttr = new WeakMap();
+
+  function translate(s){
+    if (!s) return s;
+    var m = String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);
+    var core = m[2];
+    if (!core) return s;
+    var out = null;
+    if (Object.prototype.hasOwnProperty.call(DICT, core)) out = DICT[core];
+    else {
+      out = core;
+      for (var i = 0; i < PATTERNS.length; i++) out = out.replace(PATTERNS[i][0], PATTERNS[i][1]);
+      ['版面擷取失敗（畫面尺寸為 0）','未知錯誤','回應格式錯誤'].forEach(function(k){
+        if (out.indexOf(k) >= 0) out = out.split(k).join(DICT[k]);
+      });
+    }
+    return m[1] + out + m[3];
+  }
+  window.tr = function(s){ return lang === 'en' ? translate(String(s)) : s; };
+  window.getLang = function(){ return lang; };
+
+  function skipped(node){
+    var el = node.parentElement;
+    if (!el) return true;
+    if (el.closest('textarea, script, style, .lang-toggle, [data-no-i18n]')) return true;
+    return false;
+  }
+  function processText(node){
+    if (skipped(node)) return;
+    var store = origText.get(node);
+    if (!store) { store = { orig: node.nodeValue, applied: null }; origText.set(node, store); }
+    else if (store.applied !== null && node.nodeValue !== store.applied) store.orig = node.nodeValue;
+    var target = lang === 'en' ? translate(store.orig) : store.orig;
+    if (node.nodeValue !== target) node.nodeValue = target;
+    store.applied = target;
+  }
+  function processEl(el){
+    if (!el || el.nodeType !== 1) return;
+    if (el.classList && (el.classList.contains('rm') || el.classList.contains('rm2'))) {
+      var t = lang === 'en' ? 'Delete' : '刪除';
+      if (el.getAttribute('title') !== t) el.setAttribute('title', t);
+      if (el.getAttribute('aria-label') !== t) el.setAttribute('aria-label', t);
+      return;
+    }
+    ['placeholder','title','aria-label'].forEach(function(attr){
+      if (!el.hasAttribute || !el.hasAttribute(attr)) return;
+      var store = origAttr.get(el);
+      if (!store) { store = {}; origAttr.set(el, store); }
+      var cur = el.getAttribute(attr);
+      if (!(attr in store)) store[attr] = { orig: cur, applied: null };
+      else if (store[attr].applied !== null && cur !== store[attr].applied) store[attr].orig = cur;
+      var target = lang === 'en' ? translate(store[attr].orig) : store[attr].orig;
+      if (cur !== target) el.setAttribute(attr, target);
+      store[attr].applied = target;
+    });
+  }
+  function scan(root){
+    if (!root) return;
+    if (root.nodeType === 3) { processText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1) processEl(root);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(processText);
+    if (root.querySelectorAll)
+      root.querySelectorAll('[placeholder],[title],[aria-label],.rm,.rm2').forEach(processEl);
+  }
+  function applyLang(){
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    document.title = lang === 'en' ? DICT['桃園市工程主辦機關工程督導紀錄'] : '桃園市工程主辦機關工程督導紀錄';
+    document.querySelectorAll('.lang-toggle button').forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    scan(document.body);
+  }
+  window.setLang = function(l){
+    lang = (l === 'en') ? 'en' : 'zh';
+    try { localStorage.setItem('taoyuan-inspection-lang', lang); } catch(e){}
+    applyLang();
+  };
+  var observer = new MutationObserver(function(mutations){
+    mutations.forEach(function(mu){
+      if (mu.type === 'characterData') processText(mu.target);
+      else if (mu.type === 'attributes') processEl(mu.target);
+      else mu.addedNodes.forEach(scan);
+    });
+  });
+  observer.observe(document.documentElement, {
+    childList: true, subtree: true, characterData: true,
+    attributes: true, attributeFilter: ['placeholder','title','aria-label']
+  });
+  applyLang();
+})();
+</script>
 
 <script>
 /* ---------------- state ---------------- */
@@ -883,7 +1147,7 @@ function stampImage(img, time, loc){
   const ctx = canvas.getContext('2d');
   ctx.drawImage(img,0,0,canvas.width,canvas.height);
   const line1 = fmtDateTime(time);
-  const line2 = loc ? `座標：${loc.lat}, ${loc.lng}` : '座標：定位失敗';
+  const line2 = loc ? `${tr('座標：')}${loc.lat}, ${loc.lng}` : tr('座標：定位失敗');
   const fontSize = Math.max(14, canvas.width*0.028);
   ctx.font = `${fontSize}px sans-serif`;
   const padding = 8;
@@ -1147,49 +1411,49 @@ async function exportCSV(){
  try{
   const d = collectData();
   const rows = [];
-  rows.push(['工程督導紀錄第幾次', d.seq]);
-  rows.push(['工程名稱', d.projname]);
-  rows.push(['主辦機關（科課室）', d.org]);
-  rows.push(['監造單位', d.super]);
-  rows.push(['承攬廠商', d.contractor]);
-  rows.push(['相關廠商', d.related]);
-  rows.push(['督導人員', d.inspector]);
-  rows.push(['督導日期', d.date]);
-  rows.push(['預定進度(%)', d.planpct]);
-  rows.push(['實際進度(%)', d.actualpct]);
-  rows.push(['—— 施工項目及工程進度之概述 ——','']);
-  d.descItems.forEach((it,i)=>rows.push(['概述項目'+(i+1), it.text]));
-  rows.push(['—— 督導重點項目 ——','']);
+  rows.push([tr('工程督導紀錄第幾次'), d.seq]);
+  rows.push([tr('工程名稱'), d.projname]);
+  rows.push([tr('主辦機關（科課室）'), d.org]);
+  rows.push([tr('監造單位'), d.super]);
+  rows.push([tr('承攬廠商'), d.contractor]);
+  rows.push([tr('相關廠商'), d.related]);
+  rows.push([tr('督導人員'), d.inspector]);
+  rows.push([tr('督導日期'), d.date]);
+  rows.push([tr('預定進度(%)'), d.planpct]);
+  rows.push([tr('實際進度(%)'), d.actualpct]);
+  rows.push([tr('—— 施工項目及工程進度之概述 ——'),'']);
+  d.descItems.forEach((it,i)=>rows.push([tr('概述項目')+(i+1), it.text]));
+  rows.push([tr('—— 督導重點項目 ——'),'']);
   d.coreItems.forEach(it=>{
-    it.entries.forEach((en,i)=>rows.push([it.title+`（督導情形${i+1}）`, en.text]));
+    it.entries.forEach((en,i)=>rows.push([tr(it.title)+(getLang()==='en'?' (Supervision Findings '+(i+1)+')':'（督導情形'+(i+1)+'）'), en.text]));
   });
-  rows.push(['—— 對承商指示事項 ——','']);
-  d.cInstrItems.forEach((it,i)=>rows.push(['承商指示事項'+(i+1), it.text]));
+  rows.push([tr('—— 對承商指示事項 ——'),'']);
+  d.cInstrItems.forEach((it,i)=>rows.push([tr('承商指示事項')+(i+1), it.text]));
   d.cDeadlineItems.forEach((it,i)=>{
-    rows.push(['承商缺失項目'+(i+1), it.item]);
-    rows.push(['承商缺失項目'+(i+1)+'改善期限', it.deadline]);
+    rows.push([tr('承商缺失項目')+(i+1), it.item]);
+    rows.push([tr('承商缺失項目')+(i+1)+tr('改善期限'), it.deadline]);
   });
-  rows.push(['承商簽認人姓名', signatures.sig_contractor ? signatures.sig_contractor.name : '']);
-  rows.push(['承商簽認時間', signatures.sig_contractor ? fmtDateTime(signatures.sig_contractor.date):'']);
-  rows.push(['—— 對監造單位指示事項 ——','']);
-  d.sInstrItems.forEach((it,i)=>rows.push(['監造指示事項'+(i+1), it.text]));
+  rows.push([tr('承商簽認人姓名'), signatures.sig_contractor ? signatures.sig_contractor.name : '']);
+  rows.push([tr('承商簽認時間'), signatures.sig_contractor ? fmtDateTime(signatures.sig_contractor.date):'']);
+  rows.push([tr('—— 對監造單位指示事項 ——'),'']);
+  d.sInstrItems.forEach((it,i)=>rows.push([tr('監造指示事項')+(i+1), it.text]));
   d.sDeadlineItems.forEach((it,i)=>{
-    rows.push(['監造缺失項目'+(i+1), it.item]);
-    rows.push(['監造缺失項目'+(i+1)+'改善期限', it.deadline]);
+    rows.push([tr('監造缺失項目')+(i+1), it.item]);
+    rows.push([tr('監造缺失項目')+(i+1)+tr('改善期限'), it.deadline]);
   });
-  rows.push(['監造簽認人姓名', signatures.sig_super ? signatures.sig_super.name : '']);
-  rows.push(['監造簽認時間', signatures.sig_super ? fmtDateTime(signatures.sig_super.date):'']);
+  rows.push([tr('監造簽認人姓名'), signatures.sig_super ? signatures.sig_super.name : '']);
+  rows.push([tr('監造簽認時間'), signatures.sig_super ? fmtDateTime(signatures.sig_super.date):'']);
   orgSigners.forEach(s=>{
     const sig = signatures['sig_org_'+s.key];
-    rows.push([s.label+'簽認人姓名', sig?sig.name:'']);
-    rows.push([s.label+'簽認時間', sig?fmtDateTime(sig.date):'']);
+    rows.push([tr(s.label)+(getLang()==='en'?' ':'')+tr('簽認人姓名'), sig?sig.name:'']);
+    rows.push([tr(s.label)+tr('簽認時間'), sig?fmtDateTime(sig.date):'']);
   });
-  rows.push(['—— 缺失項目照片 ——','']);
+  rows.push([tr('—— 缺失項目照片 ——'),'']);
   photos.forEach((p,i)=>{
-    rows.push([`缺失照片#${i+1} 時間`, fmtDateTime(p.time)]);
-    rows.push([`缺失照片#${i+1} 座標`, p.lat?`${p.lat},${p.lng}`:'無']);
-    rows.push([`缺失照片#${i+1} 內容說明`, p.note]);
-    rows.push([`缺失照片#${i+1} 影像(Base64 JPEG)`, p.dataUrl]);
+    rows.push([(getLang()==='en'?'Deficiency Photo #':'缺失照片#')+(i+1)+' '+tr('時間'), fmtDateTime(p.time)]);
+    rows.push([(getLang()==='en'?'Deficiency Photo #':'缺失照片#')+(i+1)+' '+tr('座標'), p.lat?`${p.lat},${p.lng}`:tr('無')]);
+    rows.push([(getLang()==='en'?'Deficiency Photo #':'缺失照片#')+(i+1)+' '+tr('內容說明'), p.note]);
+    rows.push([(getLang()==='en'?'Deficiency Photo #':'缺失照片#')+(i+1)+' '+tr('影像(Base64 JPEG)'), p.dataUrl]);
   });
   const csv = '\uFEFF'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
   const filename = `工程督導紀錄_${(d.projname||'未命名')}_${dateTag()}.csv`;
