@@ -1,3 +1,17 @@
+# Taoyuan Inspection for Termux — Supervision records from your phone
+
+> **Pain point:** Site supervision records need signatures and photos offline. This zero-dependency Rust tool runs in Termux and exports PDF/CSV.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/taoyuan-inspection-termux && cd taoyuan-inspection-termux && cargo run --release → http://127.0.0.1:8787`
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # 桃園市工程主辦機關工程督導紀錄 — Termux（Rust）版
 
 **Taoyuan City Responsible-Agency Engineering Supervision Record — Termux (Rust) Edition**
