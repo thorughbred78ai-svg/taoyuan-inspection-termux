@@ -1,0 +1,20 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-26T00:00:00Z",
+  "component": {
+   "type": "application",
+   "name": "taoyuan-inspection-termux"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "taoyuan-inspection",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/taoyuan-inspection@1.0.0"
+  }
+ ]
+}
