@@ -55,7 +55,7 @@ fn main() {
         print_help();
         return;
     }
-    let mut port = DEFAULT_PORT;
+    let mut port: u16 = env::var("PORT").ok().and_then(|v| v.parse().ok()).unwrap_or(DEFAULT_PORT);
     let mut open_browser = true;
     let mut use_csp = true;
     let mut i = 1;
@@ -81,19 +81,33 @@ fn main() {
         i += 1;
     }
 
-    // 僅綁定本機回送位址；埠被占用時往後嘗試 10 個埠
-    let mut bound: Option<(TcpListener, u16)> = None;
-    for p in port..=port.saturating_add(10) {
-        if let Ok(l) = TcpListener::bind(("127.0.0.1", p)) {
-            bound = Some((l, p));
-            break;
+    // 預設僅綁定本機回送位址；埠被占用時往後嘗試 10 個埠。
+    // BIND_ADDR（host:port）指定時精確綁定該位址，失敗即優雅退出（不往後試埠）。
+    let (listener, port) = if let Ok(bind_addr) = env::var("BIND_ADDR") {
+        match TcpListener::bind(&bind_addr) {
+            Ok(l) => {
+                let p = l.local_addr().map(|a| a.port()).unwrap_or(port);
+                (l, p)
+            }
+            Err(e) => {
+                eprintln!("無法綁定 {bind_addr}：{e}（位址已被占用或無效；請改用其他 PORT 或 BIND_ADDR）");
+                process::exit(1);
+            }
         }
-    }
-    let (listener, port) = match bound {
-        Some(v) => v,
-        None => {
-            eprintln!("無法綁定 127.0.0.1:{port}～{}，請以 --port 指定其他埠", port + 10);
-            process::exit(1);
+    } else {
+        let mut bound: Option<(TcpListener, u16)> = None;
+        for p in port..=port.saturating_add(10) {
+            if let Ok(l) = TcpListener::bind(("127.0.0.1", p)) {
+                bound = Some((l, p));
+                break;
+            }
+        }
+        match bound {
+            Some(v) => v,
+            None => {
+                eprintln!("無法綁定 127.0.0.1:{port}～{}，請以 --port 或 PORT 指定其他埠", port + 10);
+                process::exit(1);
+            }
         }
     };
 
