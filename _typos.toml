@@ -1,0 +1,16 @@
+[files]
+extend-exclude = [
+  "docs/sbom.json",
+  "Cargo.lock",
+  "package-lock.json",
+  "*.min.js",
+  "target/",
+  "data/*.json",
+  "*.geojson",
+  "*.bak-*",
+  # Vendored/minified JS bundle embedded in a single HTML file
+  "assets/index.html",
+]
+
+[default.extend-words]
+abd = "abd"
