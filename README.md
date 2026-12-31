@@ -293,3 +293,14 @@ before any write/delete operation.
 By default the server binds `127.0.0.1` on its default port. Set `PORT` to change the port, or `BIND_ADDR=host:port` to override the full bind address (e.g. `BIND_ADDR=127.0.0.1:9000`). If the address is already in use, the program prints an error and exits non-zero. Binding a non-loopback address exposes the service to your network — do so only intentionally.
 
 預設綁定 `127.0.0.1` 與預設埠。可用 `PORT` 改埠，或以 `BIND_ADDR=host:port` 覆寫完整綁定位址（例如 `BIND_ADDR=127.0.0.1:9000`）。位址已被占用時，程式會印出錯誤並以非零狀態退出。綁定非 loopback 位址會將服務暴露於網路，請僅在有意為之時使用。
+
+## Batch C flagship parity / 旗艦比照改版 (2026-12-31, unreleased / 未發布)
+
+- 日夜主題 Primer+Linear（assets/index.html 附加 CSS/JS，不改巡查邏輯），
+  localStorage `hhhuang-theme`，預設跟隨系統。
+- 六語 UI 部分翻譯（AI 卡/主要文案）；README ja/ko/fr/de 摘要存根。
+- API 為隨機 Token 保護（X-Token），本批不新增未授權 AI 端點以免
+  弱化驗證：AI 卡明示 cannot_judge。手機常駐服務未更動。
+- 證據/PMTiles：非 GIS 圖磚服務，明示 cannot_judge。
+- 離線：本機服務可離線啟動；外部圖磚/CDN（如有）需連網。
+- MIT · HHHuang。無密鑰、無個資。
