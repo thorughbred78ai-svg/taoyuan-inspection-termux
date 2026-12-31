@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# 桃園市工程主辦機關工程督導紀錄 - Termux 啟動腳本
+# 台灣工程督導紀錄 - Termux 啟動腳本
 # 用法：./start.sh [--port N] [--no-open] [--no-csp]
 set -e
 cd "$(dirname "$0")"

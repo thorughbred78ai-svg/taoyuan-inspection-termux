@@ -1,4 +1,4 @@
-# Taoyuan Inspection for Termux — Supervision records from your phone
+# Taiwan Inspection for Termux — Supervision records from your phone
 
 > Public MIT project by HHHuang. Bilingual zh-TW/English.
 

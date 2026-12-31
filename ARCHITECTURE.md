@@ -1,4 +1,4 @@
-# Architecture — Taoyuan Inspection for Termux — Supervision records from your phone
+# Architecture — Taiwan Inspection for Termux — Supervision records from your phone
 
 ## Overview
 Public MIT service/tool (`taoyuan-inspection-termux`), bilingual zh-TW/English, local-first.

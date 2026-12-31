@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Project: Taoyuan Inspection for Termux — Supervision records from your phone (`taoyuan-inspection-termux`), public MIT, creator HHHuang.
+Project: Taiwan Inspection for Termux — Supervision records from your phone (`taoyuan-inspection-termux`), public MIT, creator HHHuang.
 
 ## For AI agents
 - Read README.md, ARCHITECTURE.md, SKILL.md (if present) before changing code.

@@ -25,7 +25,7 @@ STATE_PATH = Path(os.environ.get("TELEGRAM_STATE_PATH", "telegram_subscriptions.
 PUSH_INTERVAL_SECS = int(os.environ.get("TELEGRAM_PUSH_INTERVAL_SECS", "1800"))
 MAX_MESSAGE = 3900
 
-HELP = """桃園市工程督導紀錄（Termux 版） / Taoyuan engineering supervision record (Termux)
+HELP = """台灣工程督導紀錄（Termux 版） / Taiwan engineering supervision record (Termux)
 /status、/summary - 服務是否啟動（/healthz）
 /subscribe - 訂閱服務啟停狀態變更推播
 /unsubscribe - 取消訂閱
@@ -84,7 +84,7 @@ def snapshot(keyword: str = "") -> dict[str, Any]:
     except Exception:
         up = False
     summary = (
-        "🏗️ 桃園市工程督導紀錄（Termux 版）\n"
+        "🏗️ 台灣工程督導紀錄（Termux 版）\n"
         + (f"服務啟動中：{API_BASE}" if up else f"服務未啟動或無回應：{API_BASE}")
         + "\n自動存檔含簽名／照片且 /api/* 需隨機 X-Token，本 Bot 不讀取案件內容。"
     )
@@ -138,7 +138,7 @@ def new_push_messages(state: dict[str, Any]) -> list[tuple[str, str]]:
         fresh = [i for i in snap["ids"] if i not in seen]
         if fresh:
             messages.append((chat_id, clip(
-                f"🔔 桃園市工程督導紀錄（Termux 版） 有新資料／狀態變更（{keyword or '全部'}，新增 {len(fresh)} 項）\n\n"
+                f"🔔 台灣工程督導紀錄（Termux 版） 有新資料／狀態變更（{keyword or '全部'}，新增 {len(fresh)} 項）\n\n"
                 + snap["summary"])))
         sub["seen_ids"] = snap["ids"]
         changed = True

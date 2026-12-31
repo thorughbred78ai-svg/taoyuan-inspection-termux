@@ -4,6 +4,7 @@ All notable changes to taoyuan-inspection-termux are documented here.
 Format: Keep a Changelog; versioning: SemVer.
 
 ## [Unreleased]
+- Renamed project display name to 台灣工程督導紀錄 / Taiwan Engineering Supervision Record (page header/title updated; repository slug unchanged). 2026-12-31.
 - hh-spec-v2 unified-spec migration (docs/CI/checker; no behaviour change).
 
 ## Unreleased

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for contributing to Taoyuan Inspection for Termux — Supervision records from your phone (MIT, HHHuang).
+Thanks for contributing to Taiwan Inspection for Termux — Supervision records from your phone (MIT, HHHuang).
 
 - Read AGENTS.md and ARCHITECTURE.md first.
 - Bilingual zh-TW/English for user-facing text.

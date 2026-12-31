@@ -1,4 +1,4 @@
-# Roadmap — Taoyuan Inspection for Termux — Supervision records from your phone
+# Roadmap — Taiwan Inspection for Termux — Supervision records from your phone
 
 - [ ] Adopt shared crates where duplicated logic remains
 - [ ] RustSec scan + fix PR on every revision

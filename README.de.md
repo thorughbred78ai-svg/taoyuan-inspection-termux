@@ -1,4 +1,4 @@
-# Taoyuan Inspection (Termux)
+# Taiwan Inspection (Termux)
 
 ## Überblick (Teilübersetzung)
 

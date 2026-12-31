@@ -1,4 +1,4 @@
-# Taoyuan Inspection for Termux — Supervision records from your phone
+# Taiwan Inspection for Termux — Supervision records from your phone
 
 > **Pain point:** Site supervision records need signatures and photos offline. This zero-dependency Rust tool runs in Termux and exports PDF/CSV.
 
@@ -14,9 +14,9 @@
 
 <a id="zh-tw"></a>
 
-# 工程主辦機關工程督導紀錄 — Termux（Rust）版
+# 台灣工程督導紀錄 — Termux（Rust）版
 
-**Taoyuan City Responsible-Agency Engineering Supervision Record — Termux (Rust) Edition**
+**Taiwan Engineering Supervision Record — Termux (Rust) Edition**
 
 [繁體中文](#繁體中文) | [English](#english)
 
@@ -149,7 +149,7 @@ chmod +x start.sh
 
 ## English
 
-**Taoyuan City Responsible-Agency Engineering Supervision Record — Termux (Rust) Edition**
+**Taiwan Engineering Supervision Record — Termux (Rust) Edition**
 
 Compile a single executable with Rust inside Termux on your phone; once started, it serves a web app on the local `127.0.0.1`, which you open in the phone browser (Chrome). Features are the same as the Android edition (fill in the form, sign, take photos stamped with time and coordinates, export PDF/CSV, save/import, clear/exit).
 

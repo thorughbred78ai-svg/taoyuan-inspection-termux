@@ -1,9 +1,9 @@
 ---
 name: taoyuan-inspection-termux
-description: 桃園市工程主辦機關工程督導紀錄 Termux 本機版（Rust、零外部相依）。當使用者要填寫工程督導紀錄、簽名、拍照加註時間座標、匯出 PDF/CSV/JSON，或在手機 Termux 啟動/停止此本機服務、讀寫其自動存檔時使用。Taoyuan engineering supervision record app running locally in Termux; use for filling supervision records, signatures, timestamped/geotagged photos, and PDF/CSV/JSON export.
+description: 台灣工程督導紀錄 Termux 本機版（Rust、零外部相依）。當使用者要填寫工程督導紀錄、簽名、拍照加註時間座標、匯出 PDF/CSV/JSON，或在手機 Termux 啟動/停止此本機服務、讀寫其自動存檔時使用。Taiwan engineering supervision record app running locally in Termux; use for filling supervision records, signatures, timestamped/geotagged photos, and PDF/CSV/JSON export.
 ---
 
-# 桃園市工程督導紀錄 — Termux 版 / Taoyuan Engineering Supervision Record (Termux)
+# 台灣工程督導紀錄 — Termux 版 / Taiwan Engineering Supervision Record (Termux)
 
 創作者 / Creator: HHHuang · MIT License · 預設埠 / Default port: `8787`
 
