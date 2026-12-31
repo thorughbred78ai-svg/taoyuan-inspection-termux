@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title>桃園市工程主辦機關工程督導紀錄</title>
+<title>工程主辦機關工程督導紀錄</title>
 <!-- jsPDF / html2canvas 內嵌於下方 script 區塊，離線與內部網路皆可使用，無需連線至外部CDN -->
 <style>
   :root{
@@ -518,7 +518,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 <header>
   <div class="hdr-row">
     <div>
-      <h1>桃園市工程主辦機關工程督導紀錄</h1>
+      <h1>工程主辦機關工程督導紀錄</h1>
       <p>線上填寫・簽名・拍照存證・匯出 PDF / CSV</p>
       <div class="creator-tag">創作者：HHHuang</div>
     </div>
@@ -640,7 +640,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
    - 偏好存 localStorage；MutationObserver 處理動態新增節點（toast / modal / 列印區等）。 */
 (function(){
   var DICT = {
-    '桃園市工程主辦機關工程督導紀錄':'Taoyuan City Responsible-Agency Engineering Supervision Record',
+    '工程主辦機關工程督導紀錄':'Responsible-Agency Engineering Supervision Record',
     '線上填寫・簽名・拍照存證・匯出 PDF / CSV':'Fill in online · Sign · Photo evidence · Export PDF / CSV',
     '創作者：HHHuang':'Creator: HHHuang',
     '基本資料':'Basic Information',
@@ -785,7 +785,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     [/^預定進度：/, 'Planned progress: '],
     [/^簽認時間：/, 'Signed at: '],
     [/^請填寫(.+)姓名$/, function(m, role){ return 'Please enter the name of the ' + (DICT[role] || role); }],
-    [/^桃園市工程主辦機關工程督導紀錄（第 ([\s\S]*?) 次）$/, 'Taoyuan City Responsible-Agency Engineering Supervision Record (No. $1)'],
+    [/^工程主辦機關工程督導紀錄（第 ([\s\S]*?) 次）$/, 'Responsible-Agency Engineering Supervision Record (No. $1)'],
     [/^儲存失敗：/, 'Save failed: '],
     [/^已儲存：/, 'Saved to: '],
     [/^CSV 匯出失敗：/, 'CSV export failed: '],
@@ -864,7 +864,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   }
   function applyLang(){
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
-    document.title = lang === 'en' ? DICT['桃園市工程主辦機關工程督導紀錄'] : '桃園市工程主辦機關工程督導紀錄';
+    document.title = lang === 'en' ? DICT['工程主辦機關工程督導紀錄'] : '工程主辦機關工程督導紀錄';
     document.querySelectorAll('.lang-toggle button').forEach(function(b){
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('active', on);
@@ -1560,7 +1560,7 @@ function buildPrintHTML(d){
   const sInstrHtml = d.sInstrItems.map((it,i)=>`${i+1}. ${escapeHtml(it.text)}`).join('<br>') || '（無）';
   const sDeadlineHtml = d.sDeadlineItems.map((it,i)=>`缺失${i+1}：${escapeHtml(it.item)}（限定 ${escapeHtml(it.deadline)} 提報）`).join('<br>') || '（無）';
   return `
-  <div class="ttl">桃園市工程主辦機關工程督導紀錄（第 ${escapeHtml(d.seq||'　')} 次）</div>
+  <div class="ttl">工程主辦機關工程督導紀錄（第 ${escapeHtml(d.seq||'　')} 次）</div>
   <table>
     <tr><td class="lbl">工程名稱</td><td colspan="3">${escapeHtml(d.projname)}</td></tr>
     <tr><td class="lbl">主辦機關（科課室）</td><td>${escapeHtml(d.org)}</td><td class="lbl">監造單位</td><td>${escapeHtml(d.super)}</td></tr>
