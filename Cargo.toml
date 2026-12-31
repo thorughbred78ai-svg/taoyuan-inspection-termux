@@ -2,7 +2,7 @@
 name = "taoyuan-inspection"
 version = "1.0.1"
 edition = "2021"
-description = "桃園市工程主辦機關工程督導紀錄 - Termux 本機伺服器版（零外部相依套件）"
+description = "工程主辦機關工程督導紀錄 - Termux 本機伺服器版（零外部相依套件）"
 publish = false
 
 # 刻意不使用任何第三方 crate：
