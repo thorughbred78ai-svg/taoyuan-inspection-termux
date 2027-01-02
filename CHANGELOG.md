@@ -8,6 +8,33 @@ Format: Keep a Changelog; versioning: SemVer.
 - hh-spec-v2 unified-spec migration (docs/CI/checker; no behaviour change).
 
 ## Unreleased
+
+## [1.1.0](https://github.com/thorughbred78ai-svg/taoyuan-inspection-termux/compare/v1.0.1...v1.1.0) - 2027-01-02
+
+### Added
+
+- flagship-parity revamp (Primer/Linear day-night theme, i18n6 partial, local AI status gate, evidence labelling)
+
+### Fixed
+
+- six-language UI switching (hh-i18n-v2)
+- dark mode text/background contrast (hh-dark-fix-v2)
+- remove bureau/city header branding, retake screenshot
+
+### Other
+
+- dual-license MIT OR Apache-2.0
+- rename to Taiwan Construction Supervision Records
+- remove Taoyuan City / Water Resources Bureau wording from names and READMEs
+- hh-spec-v5 personal-data + VPN access (hh-pii-v1/hh-vpn-v1)
+- adopt hh-spec-v3 verification gate and qwen3.5:0.8b default
+- adopt hh-spec-v2 unified spec (international standards, deploy check)
+- AI handoff/governance batch (AGENTS, llms.txt, templates, Scorecard/SBOM)
+- Add README screenshot
+- disable Renovate, keep Dependabot
+- add Renovate, justfile, typos/taplo lint CI
+- add Dependabot, CI matrix, cargo audit and release-plz (publish=false)
+- *(ci)* add dependabot, matrix CI, RustSec audit and release-plz workflows
 - hh-vpn-v1: VPN/private-network access rules in hh-spec-v5 (WireGuard mesh/Tailscale, tailnet ACL least privilege, no public exposure, VPN != authorization). 2026-12-31.
 - hh-spec-v5 (hh-pii-v1): personal-data protection checklist, `scripts/check_pii.py` DLP scanner, checker `pii:*` + verify pii-scan gate; zero-trust API / rate-limit / cumulative-anomaly guidance. 2026-12-31 fleet revamp.
 
