@@ -143,7 +143,7 @@ chmod +x start.sh
 
 - 創作者：HHHuang
 - 授權：MIT License（見 [LICENSE](LICENSE)）。內嵌前端函式庫（jsPDF、html2canvas 等）依其各自授權條款。
-- 頁首機關標誌已移除；MIT 授權不及於任何機關標誌、商標或名稱，其權利歸各權利人所有。
+- 頁首機關標誌已移除；MIT OR Apache-2.0 雙授權不及於任何機關標誌、商標或名稱，其權利歸各權利人所有。
 
 ---
 
@@ -261,7 +261,7 @@ You can "Add to Home screen" to use the page like an app.
 ### Creator and License
 
 - Creator: HHHuang
-- License: MIT License (see [LICENSE](LICENSE)). Embedded frontend libraries (jsPDF, html2canvas, etc.) are under their respective licenses.
+- License: MIT OR Apache-2.0 License (see [LICENSE](LICENSE)). Embedded frontend libraries (jsPDF, html2canvas, etc.) are under their respective licenses.
 - The agency emblem in the page header has been removed; the MIT License does not extend to any agency emblem, trademark, or name, whose rights belong to their respective owners.
 
 ## AI Agent / Skill / MCP
@@ -304,3 +304,6 @@ By default the server binds `127.0.0.1` on its default port. Set `PORT` to chang
 - 證據/PMTiles：非 GIS 圖磚服務，明示 cannot_judge。
 - 離線：本機服務可離線啟動；外部圖磚/CDN（如有）需連網。
 - MIT · HHHuang。無密鑰、無個資。
+
+
+Dual-licensed under MIT OR Apache-2.0; see `LICENSE` and `LICENSE-APACHE`. 本專案採 MIT OR Apache-2.0 雙授權。
